@@ -13,27 +13,112 @@
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="css/leaflet-measure.css">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
         html, body, #map {
             width: 100%;
             height: 100%;
             padding: 0;
             margin: 0;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
         }
-		header {
-			background-color: #3182bd;
-			padding: 1px;
-			text-align: center;
-			font-size: 25px;
-			color: white;
-		}
+
+        /* 1. Kartu Judul Mengambang (Permanen di Kiri Atas) */
+        #map-header {
+            position: absolute;
+            top: 12px;
+            left: 58px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            border-left: 5px solid #0284c7;
+            max-width: calc(100% - 340px);
+        }
+        #map-header h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+        #map-header p {
+            margin: 3px 0 0 0;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        /* 2. Kartu Identitas Penyusun (Kiri Bawah di atas Skala) */
+        #map-credit {
+            position: absolute;
+            bottom: 38px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            padding: 8px 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            font-size: 11px;
+            color: #334155;
+            line-height: 1.45;
+        }
+
+        /* 3. Modernisasi Legenda, Tombol Widget, Skala, dan Pop-up */
+        .leaflet-control-layers {
+            border-radius: 12px !important;
+            border: none !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+            padding: 10px 14px !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+        }
+        .leaflet-bar {
+            border: none !important;
+            border-radius: 10px !important;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14) !important;
+            overflow: hidden;
+        }
+        .leaflet-control-scale-line {
+            border-radius: 6px !important;
+            border: 1px solid #cbd5e1 !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 600;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16) !important;
+        }
+        .leaflet-popup-content table {
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .leaflet-popup-content table th {
+            text-align: left;
+            color: #475569;
+            padding: 4px 8px 4px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .leaflet-popup-content table td {
+            color: #0f172a;
+            padding: 4px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
         </style>
         <title>Peta Sebaran Sumur Resapan dan Jaringan Sungai Menurut DAS Kota Tangerang</title>
     </head>
     <body>
-	<header>
-		<h1>SEBARAN SUMUR RESAPAN DAN JARINGAN SUNGAI MENURUT DAS KOTA TANGERANG</h1>
-	</header>
+        <div id="map-header">
+            <h1>Sebaran Sumur Resapan dan Jaringan Sungai Menurut DAS Kota Tangerang</h1>
+            <p>Analisis Spasial Konservasi Air Tanah &amp; Daerah Aliran Sungai</p>
+        </div>
+        <div id="map-credit">
+            <strong>Disusun oleh:</strong> Khayla Azzahra (2406483086)<br>
+            Departemen Geografi, FMIPA Universitas Indonesia
+        </div>
         <div id="map">
         </div>
         <script src="js/qgis2web_expressions.js"></script>
